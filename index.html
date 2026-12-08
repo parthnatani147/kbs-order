@@ -470,6 +470,8 @@
     <div class="cart-summary-txt">
       <span class="cart-items-count" id="barItemCount">0 ITEMS</span>
       <span class="cart-total-amount" id="barTotalAmount">₹0</span>
+      const modalTotalEl = document.getElementById('modal-cart-total');
+if (modalTotalEl) modalTotalEl.textContent = document.getElementById('barTotalAmount').textContent;
     </div>
     <div class="view-cart-btn">
       View Cart
@@ -497,6 +499,10 @@
       </div>
       <div class="modal-content" id="cartItemList"></div>
       <div style="padding: 14px; border-top: 1px solid var(--border);">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid #e5e7eb; margin-bottom: 10px; font-weight: 700; font-size: 16px;">
+          <span>Total Amount</span>
+          <span id="modal-cart-total">₹0</span>
+        </div>
         <button class="btn-primary-action" onclick="openCheckoutModal()">Proceed to Order</button>
       </div>
     </div>
