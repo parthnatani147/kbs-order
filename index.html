@@ -152,15 +152,21 @@
       white-space: nowrap;
     }
     .img-wrap {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: #f9fafb;
-      border-radius: 8px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 8px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+  background-size: 200% 100%;
+  animation: imgPulse 1.4s ease-in-out infinite;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+@keyframes imgPulse {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
     }
     .img-wrap img {
       width: 100%;
