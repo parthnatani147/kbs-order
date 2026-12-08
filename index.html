@@ -117,10 +117,12 @@
       margin-bottom: 10px;
       color: #1f2937;
     }
-    .product-grid {
+    .products-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
+      width: 100%;
+      box-sizing: border-box;
     }
     @media (min-width: 768px) {
       aside.sidebar { width: 120px; }
@@ -137,6 +139,17 @@
       flex-direction: column;
       justify-content: space-between;
       box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      min-width: 0;
+      overflow: hidden;
+    }
+    .card select {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .img-wrap {
       width: 100%;
