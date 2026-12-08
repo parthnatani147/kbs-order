@@ -696,7 +696,7 @@
           <div class="card" id="card-${g.groupId}">
             <div>
               <div class="img-wrap" onclick="${isMulti ? `openVariantModal('${g.groupId}')` : ''}">
-                <img src="${formatDriveImage(g.image)}" alt="${g.name}" loading="lazy"decoding="async" onload="this.parentElement.classList.add('loaded')" /> />
+                <img src="${formatDriveImage(g.image)}" alt="${g.name}" loading="lazy"decoding="async" onload="this.parentElement.classList.add('loaded')" />
               </div>
               ${g.material ? `<span class="item-material">${g.material}</span>` : ''}
               <div class="item-name">${g.name}</div>
