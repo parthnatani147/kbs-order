@@ -470,8 +470,6 @@
     <div class="cart-summary-txt">
       <span class="cart-items-count" id="barItemCount">0 ITEMS</span>
       <span class="cart-total-amount" id="barTotalAmount">₹0</span>
-      const modalTotalEl = document.getElementById('modal-cart-total');
-if (modalTotalEl) modalTotalEl.textContent = document.getElementById('barTotalAmount').textContent;
     </div>
     <div class="view-cart-btn">
       View Cart
@@ -869,6 +867,8 @@ if (modalTotalEl) modalTotalEl.textContent = document.getElementById('barTotalAm
         bar.style.display = 'flex';
         document.getElementById('barItemCount').innerText = `${totalCount} ITEM${totalCount > 1 ? 'S' : ''}`;
         document.getElementById('barTotalAmount').innerText = totalAmount > 0 ? `₹${totalAmount.toLocaleString('en-IN')}` : 'Estimated';
+        const modalTotalEl = document.getElementById('modal-cart-total');
+if (modalTotalEl) modalTotalEl.textContent = document.getElementById('barTotalAmount').textContent;
       } else {
         bar.style.display = 'none';
       }
