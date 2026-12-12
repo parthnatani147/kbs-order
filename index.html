@@ -168,21 +168,22 @@
 .img-wrap {
   position: relative; /* Required so the badge stays inside the image box */
 }
-.product-tag {
+  .product-tag {
   position: absolute;
-  top: 6px;
-  left: 6px;
-  background: #fef3c7; /* Soft amber/gold background */
-  color: #b45309;      /* Dark gold text */
+  top: 4px;
+  left: 4px;
+  background: #fef3c7;
+  color: #b45309;
   border: 1px solid #fde68a;
-  font-size: 9.5px;
+  font-size: 7.5px;
   font-weight: 800;
-  padding: 3px 7px;
-  border-radius: 6px;
+  padding: 2px 5px;
+  border-radius: 4px;
   text-transform: uppercase;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.2px;
+  line-height: 1;
   z-index: 2;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
 }
 /* Optional: Different colors based on tag text */
 .product-tag.new {
@@ -782,43 +783,6 @@
 
     function selectCategory(cat) {
       selectedCategory = cat;
-      /* Image Zoom Lightbox Logic */
-function openImageModal(groupId) {
-  const g = groupedProducts.find(x => x.groupId === groupId);
-  if (!g) return;
-
-  const imgEl = document.getElementById('zoomModalImg');
-  imgEl.classList.remove('zoomed');
-  imgEl.src = formatDriveImage(g.image).replace('&sz=w600', '&sz=w1200');
-  document.getElementById('zoomModalTitle').innerText = g.name;
-  document.getElementById('zoomToggleBtn').innerText = '🔍 Zoom In';
-  document.getElementById('imageZoomModal').classList.add('open');
-}
-
-function closeImageModal() {
-  document.getElementById('imageZoomModal').classList.remove('open');
-  document.getElementById('zoomModalImg').classList.remove('zoomed');
-}
-
-function toggleImageZoom() {
-  const imgEl = document.getElementById('zoomModalImg');
-  const btn = document.getElementById('zoomToggleBtn');
-  const isZoomed = imgEl.classList.toggle('zoomed');
-  btn.innerText = isZoomed ? '🔍 Zoom Out' : '🔍 Zoom In';
-}
-
-/* Close ANY Modal When Clicking Outside the Box */
-document.querySelectorAll('.modal-backdrop, .image-modal-backdrop').forEach(backdrop => {
-  backdrop.addEventListener('click', function (e) {
-    if (e.target === this) {
-      this.classList.remove('open');
-      if (this.id === 'variantModal') activeVariantModalGroupId = null;
-      if (this.id === 'imageZoomModal') {
-        document.getElementById('zoomModalImg').classList.remove('zoomed');
-      }
-    }
-  });
-});
       document.getElementById('searchInput').value = '';
       renderSidebar();
       renderProducts();
@@ -1116,7 +1080,43 @@ Please confirm stock availability & dispatch.`;
       window.open(waUrl, '_blank');
       closeCheckoutModal();
     }
+      /* Image Zoom Lightbox Logic */
+function openImageModal(groupId) {
+  const g = groupedProducts.find(x => x.groupId === groupId);
+  if (!g) return;
 
+  const imgEl = document.getElementById('zoomModalImg');
+  imgEl.classList.remove('zoomed');
+  imgEl.src = formatDriveImage(g.image).replace('&sz=w600', '&sz=w1200');
+  document.getElementById('zoomModalTitle').innerText = g.name;
+  document.getElementById('zoomToggleBtn').innerText = '🔍 Zoom In';
+  document.getElementById('imageZoomModal').classList.add('open');
+}
+
+function closeImageModal() {
+  document.getElementById('imageZoomModal').classList.remove('open');
+  document.getElementById('zoomModalImg').classList.remove('zoomed');
+}
+
+function toggleImageZoom() {
+  const imgEl = document.getElementById('zoomModalImg');
+  const btn = document.getElementById('zoomToggleBtn');
+  const isZoomed = imgEl.classList.toggle('zoomed');
+  btn.innerText = isZoomed ? '🔍 Zoom Out' : '🔍 Zoom In';
+}
+
+/* Close ANY Modal When Clicking Outside the Box */
+document.querySelectorAll('.modal-backdrop, .image-modal-backdrop').forEach(backdrop => {
+  backdrop.addEventListener('click', function (e) {
+    if (e.target === this) {
+      this.classList.remove('open');
+      if (this.id === 'variantModal') activeVariantModalGroupId = null;
+      if (this.id === 'imageZoomModal') {
+        document.getElementById('zoomModalImg').classList.remove('zoomed');
+      }
+    }
+  });
+});
     document.getElementById('searchInput').addEventListener('input', renderProducts);
     loadCatalogue();
   </script>
