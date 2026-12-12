@@ -164,6 +164,37 @@
   justify-content: center;
   margin-bottom: 8px;
 }
+    /* Product Tag Badge */
+.img-wrap {
+  position: relative; /* Required so the badge stays inside the image box */
+}
+.product-tag {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: #fef3c7; /* Soft amber/gold background */
+  color: #b45309;      /* Dark gold text */
+  border: 1px solid #fde68a;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  z-index: 2;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+/* Optional: Different colors based on tag text */
+.product-tag.new {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+.product-tag.hot {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
 @keyframes imgPulse {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
@@ -607,7 +638,8 @@
         varient: header.indexOf('varient'),
         material: header.indexOf('material'),
         rate: header.indexOf('rate'),
-        image: header.indexOf('image')
+        image: header.indexOf('image'),
+        tag: header.indexOf('tag')
       };
 
       const groupsMap = new Map();
@@ -625,7 +657,8 @@
           varient: r[col.varient] || 'Standard',
           material: r[col.material] || '',
           rate: parseFloat(r[col.rate]) || 0,
-          image: r[col.image] || ''
+          image: r[col.image] || '',
+          tag: col.tag !== -1 ? (r[col.tag] || '') : ''
         };
 
         if (!groupsMap.has(groupId)) {
@@ -635,12 +668,14 @@
             category: itemObj.category,
             material: itemObj.material,
             image: itemObj.image,
+            tag: itemObj.tag,
             variants: [itemObj],
             selectedVariantId: itemObj.itemId
           });
         } else {
           const g = groupsMap.get(groupId);
           if (!g.image && itemObj.image) g.image = itemObj.image;
+          if (!g.tag && itemObj.tag) g.tag = itemObj.tag;
           g.variants.push(itemObj);
         }
       }
@@ -696,11 +731,19 @@
         const activeItem = g.variants.find(v => v.itemId === g.selectedVariantId) || g.variants[0];
         const isMulti = g.variants.length > 1;
 
+        let tagClass = '';
+        if (g.tag) {
+          const lowerTag = g.tag.toLowerCase();
+          if (lowerTag.includes('new')) tagClass = 'new';
+          else if (lowerTag.includes('hot') || lowerTag.includes('deal')) tagClass = 'hot';
+        }
+
         return `
           <div class="card" id="card-${g.groupId}">
             <div>
               <div class="img-wrap" onclick="${isMulti ? `openVariantModal('${g.groupId}')` : ''}">
-                <img src="${formatDriveImage(g.image)}" alt="${g.name}" loading="lazy"decoding="async" onload="this.parentElement.classList.add('loaded')" />
+                ${g.tag ? `<span class="product-tag ${tagClass}">★ ${g.tag}</span>` : ''}
+                <img src="${formatDriveImage(g.image)}" alt="${g.name}" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
               </div>
               ${g.material ? `<span class="item-material">${g.material}</span>` : ''}
               <div class="item-name">${g.name}</div>
