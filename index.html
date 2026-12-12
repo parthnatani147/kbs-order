@@ -474,6 +474,73 @@
       border-bottom: 1px solid #f3f4f6;
     }
     .empty-state { text-align: center; padding: 40px 10px; color: var(--text-muted); }
+    /* Image Lightbox / Zoom Modal */
+.image-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.image-modal-backdrop.open { display: flex; }
+.image-modal-card {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 480px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+.image-zoom-viewport {
+  width: 100%;
+  height: 60vh;
+  max-height: 450px;
+  overflow: auto;
+  background: #f9fafb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.image-zoom-viewport img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+  transform-origin: center center;
+  cursor: zoom-in;
+}
+.image-zoom-viewport img.zoomed {
+  transform: scale(2);
+  cursor: zoom-out;
+}
+.zoom-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #fff;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.zoom-btn {
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 12px;
+  color: #111827;
+  cursor: pointer;
+}
   </style>
 </head>
 <body>
@@ -570,7 +637,22 @@
       </div>
     </div>
   </div>
-
+<!-- Product Image Zoom Modal -->
+<div class="image-modal-backdrop" id="imageZoomModal">
+  <div class="image-modal-card">
+    <div class="modal-header">
+      <span id="zoomModalTitle" style="font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 85%;">Product Image</span>
+      <button class="close-btn" onclick="closeImageModal()">✕</button>
+    </div>
+    <div class="image-zoom-viewport" id="zoomViewport">
+      <img id="zoomModalImg" src="" alt="Product Preview" onclick="toggleImageZoom()" />
+    </div>
+    <div class="zoom-controls">
+      <span>Tap image or pinch to zoom</span>
+      <button class="zoom-btn" id="zoomToggleBtn" onclick="toggleImageZoom()">🔍 Zoom In</button>
+    </div>
+  </div>
+</div>
   <script>
     const SHEET_ID = '1n7OQ4lg7S2BeeLX01t-L-sd9bcVvq8pgKyozZCmgEhg';
     const GID = '2073319162';
@@ -700,6 +782,43 @@
 
     function selectCategory(cat) {
       selectedCategory = cat;
+      /* Image Zoom Lightbox Logic */
+function openImageModal(groupId) {
+  const g = groupedProducts.find(x => x.groupId === groupId);
+  if (!g) return;
+
+  const imgEl = document.getElementById('zoomModalImg');
+  imgEl.classList.remove('zoomed');
+  imgEl.src = formatDriveImage(g.image).replace('&sz=w600', '&sz=w1200');
+  document.getElementById('zoomModalTitle').innerText = g.name;
+  document.getElementById('zoomToggleBtn').innerText = '🔍 Zoom In';
+  document.getElementById('imageZoomModal').classList.add('open');
+}
+
+function closeImageModal() {
+  document.getElementById('imageZoomModal').classList.remove('open');
+  document.getElementById('zoomModalImg').classList.remove('zoomed');
+}
+
+function toggleImageZoom() {
+  const imgEl = document.getElementById('zoomModalImg');
+  const btn = document.getElementById('zoomToggleBtn');
+  const isZoomed = imgEl.classList.toggle('zoomed');
+  btn.innerText = isZoomed ? '🔍 Zoom Out' : '🔍 Zoom In';
+}
+
+/* Close ANY Modal When Clicking Outside the Box */
+document.querySelectorAll('.modal-backdrop, .image-modal-backdrop').forEach(backdrop => {
+  backdrop.addEventListener('click', function (e) {
+    if (e.target === this) {
+      this.classList.remove('open');
+      if (this.id === 'variantModal') activeVariantModalGroupId = null;
+      if (this.id === 'imageZoomModal') {
+        document.getElementById('zoomModalImg').classList.remove('zoomed');
+      }
+    }
+  });
+});
       document.getElementById('searchInput').value = '';
       renderSidebar();
       renderProducts();
@@ -741,7 +860,7 @@
         return `
           <div class="card" id="card-${g.groupId}">
             <div>
-              <div class="img-wrap" onclick="${isMulti ? `openVariantModal('${g.groupId}')` : ''}">
+              <div class="img-wrap" style="cursor: zoom-in;" onclick="openImageModal('${g.groupId}')">
                 ${g.tag ? `<span class="product-tag ${tagClass}">★ ${g.tag}</span>` : ''}
                 <img src="${formatDriveImage(g.image)}" alt="${g.name}" loading="lazy" decoding="async" onload="this.parentElement.classList.add('loaded')" />
               </div>
